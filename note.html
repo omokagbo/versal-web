@@ -1,0 +1,397 @@
+<!--
+  note.html
+  Versal
+
+  Created by Emmanuel Omokagbo on 12/14/26
+  Copyright © 2026 Emmanuel Omokagbo. All rights reserved.
+
+  Shows a journal note someone shared from Versal with "Send to a Versal user". The note is inside
+  the link, after the #, which browsers never send to the server: this page unpacks it here, in the
+  browser. "Open in Versal" hands the same note to the app through versal://note#…
+  Published with the landing page on GitHub Pages.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A note shared from Versal</title>
+  <meta name="description" content="A journal note shared from Versal, a faith-based Bible app.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1B3A52">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B3A52'/%3E%3Ccircle cx='50' cy='42' r='20' fill='%23D2AE3A'/%3E%3Cpath d='M18 22h16l16 36 16-36h16L50 86z' fill='%237C9F8A'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #1B3A52;
+      --navy-deep: #132A3C;
+      --sage: #7C9F8A;
+      --sage-tint: #E3ECE6;
+      --sage-text: #3F6150;
+      --gold: #D2AE3A;
+      --highlight: #F6E7A8;
+      --paper: #F7F4EC;
+      --ink: #1E2A33;
+      --muted: #5C6B76;
+      --line: #E6E0D2;
+      --serif: "New York", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(720px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--paper);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 0;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .brand svg { width: 34px; height: 34px; }
+
+    main { padding: 36px 0 56px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(22px, 5vw, 36px);
+    }
+
+    .overline {
+      margin: 0 0 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+      line-height: 1.2;
+      margin: 0 0 16px;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    .refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .refs li {
+      background: var(--sage-tint);
+      color: var(--sage-text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .note { font-size: 1.05rem; overflow-wrap: anywhere; }
+    .note p { margin: 0 0 6px; min-height: 1.2em; }
+    .note h2 { font-family: var(--serif); font-size: 1.4rem; margin: 18px 0 6px; color: var(--navy); }
+    .note h3 { font-size: 1.08rem; margin: 14px 0 4px; }
+    .note .item { display: flex; gap: 0.4em; margin: 0 0 4px; }
+    .note .marker { color: var(--muted); flex: none; }
+    .note blockquote {
+      margin: 8px 0;
+      padding-left: 14px;
+      border-left: 3px solid var(--line);
+      color: var(--muted);
+      font-style: italic;
+    }
+    .note mark { background: var(--highlight); color: inherit; padding: 0 1px; }
+    .table-scroll { overflow-x: auto; margin: 10px 0; }
+    .note table { border-collapse: collapse; }
+    .note td, .note th {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      min-width: 96px;
+      max-width: 240px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex: 1 1 220px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.02rem;
+      padding: 14px 22px;
+      border-radius: 14px;
+    }
+
+    .button.primary { background: var(--navy); color: var(--paper); }
+    .button.secondary { background: var(--gold); color: var(--navy-deep); }
+    .button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .button svg { width: 20px; height: 20px; flex: none; }
+
+    .hint { margin: 14px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+    .message h1 { margin-bottom: 8px; }
+    .message p { margin: 0; color: var(--muted); }
+
+    footer {
+      padding: 0 0 40px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Versal home">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="42" r="20" fill="#D2AE3A"/>
+          <path d="M18 22h16l16 36 16-36h16L50 86z" fill="#7C9F8A"/>
+        </svg>
+        Versal
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card" id="note-card" hidden>
+      <p class="overline" id="note-kind"></p>
+      <h1 id="note-title"></h1>
+      <ul class="refs" id="note-refs" aria-label="Passages"></ul>
+      <div class="note" id="note-body"></div>
+
+      <div class="actions">
+        <a class="button primary" id="open-in-app" href="#">Open in Versal</a>
+        <a class="button secondary" href="https://apps.apple.com/app/id6824575483">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.5c-.02-2.2 1.8-3.27 1.88-3.32-1.02-1.5-2.61-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.2 5.99c.61-.74 1.02-1.76.91-2.79-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.7-.93 2.7.98.08 1.98-.5 2.59-1.23z"/></svg>
+          Get Versal
+        </a>
+      </div>
+      <p class="hint">Have Versal on your iPhone? "Open in Versal" lets you save this note to your journal. New to Versal? It's free, and works offline.</p>
+    </article>
+
+    <article class="card message" id="message-card" hidden>
+      <h1 id="message-title"></h1>
+      <p id="message-text"></p>
+      <div class="actions">
+        <a class="button secondary" href="./">About Versal</a>
+      </div>
+    </article>
+
+    <noscript>
+      <article class="card message">
+        <h1>Turn on JavaScript to read this note</h1>
+        <p>The note is inside the link, and this page needs JavaScript to show it. Nothing is sent anywhere.</p>
+      </article>
+    </noscript>
+  </main>
+
+  <footer id="note-footer" hidden>
+    This note was shared from Versal. It was read from the link in your browser and wasn't sent to anyone.
+  </footer>
+
+  <script>
+    "use strict";
+
+    // The link's packing ("1." then raw DEFLATE in URL-safe base64) and the note's own format
+    // version. Keep in step with SharedNoteLink and SharedNote in the app's Core package.
+    const PACKING_PREFIX = "1.";
+    const NOTE_VERSION = 1;
+    const MAX_NOTE_BYTES = 512 * 1024;
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function showMessage(title, text) {
+      document.getElementById("message-title").textContent = title;
+      document.getElementById("message-text").textContent = text;
+      document.getElementById("message-card").hidden = false;
+    }
+
+    function base64UrlToBytes(text) {
+      let base64 = text.replace(/-/g, "+").replace(/_/g, "/");
+      if (base64.length % 4 === 1) throw new Error("bad length");
+      while (base64.length % 4) base64 += "=";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function inflate(bytes) {
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      const reader = stream.getReader();
+      const chunks = [];
+      let total = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.length;
+        if (total > MAX_NOTE_BYTES) throw new Error("too large");
+        chunks.push(value);
+      }
+      const out = new Uint8Array(total);
+      let offset = 0;
+      for (const chunk of chunks) { out.set(chunk, offset); offset += chunk.length; }
+      return new TextDecoder().decode(out);
+    }
+
+    // Each run of text, with its formatting, built as DOM nodes: never as HTML.
+    function appendRuns(parent, runs) {
+      for (const run of Array.isArray(runs) ? runs : []) {
+        if (typeof run.text !== "string" || !run.text) continue;
+        let node = document.createTextNode(run.text);
+        if (run.highlight) { const m = el("mark"); m.appendChild(node); node = m; }
+        if (run.underline) { const u = el("u"); u.appendChild(node); node = u; }
+        if (run.italic) { const i = el("em"); i.appendChild(node); node = i; }
+        if (run.bold) { const b = el("strong"); b.appendChild(node); node = b; }
+        parent.appendChild(node);
+      }
+      return parent;
+    }
+
+    function renderTable(table) {
+      const rows = Array.isArray(table && table.rows) ? table.rows : [];
+      const wrap = el("div", "table-scroll");
+      const tableEl = el("table");
+      rows.forEach((row, index) => {
+        const tr = el("tr");
+        for (const cell of Array.isArray(row) ? row : []) {
+          tr.appendChild(el(table.hasHeaderRow && index === 0 ? "th" : "td", null, String(cell)));
+        }
+        tableEl.appendChild(tr);
+      });
+      wrap.appendChild(tableEl);
+      return wrap;
+    }
+
+    function renderDocument(container, documentJSON) {
+      let number = 0;
+      for (const block of Array.isArray(documentJSON && documentJSON.blocks) ? documentJSON.blocks : []) {
+        const style = block.style;
+        number = style === "numbered" ? number + 1 : 0;
+        switch (style) {
+          case "heading": container.appendChild(appendRuns(el("h2"), block.runs)); break;
+          case "subheading": container.appendChild(appendRuns(el("h3"), block.runs)); break;
+          case "quote": container.appendChild(appendRuns(el("blockquote"), block.runs)); break;
+          case "bullet":
+          case "numbered": {
+            const item = el("div", "item");
+            item.appendChild(el("span", "marker", style === "bullet" ? "•" : number + "."));
+            item.appendChild(appendRuns(el("span"), block.runs));
+            container.appendChild(item);
+            break;
+          }
+          case "table":
+            if (block.table) { container.appendChild(renderTable(block.table)); break; }
+            // A table that lost its cells reads as an empty paragraph, as in the app.
+          default: container.appendChild(appendRuns(el("p"), block.runs));
+        }
+      }
+    }
+
+    async function show() {
+      const payload = location.hash.slice(1);
+      if (!payload) {
+        showMessage("There's no note in this link", "Ask the person who sent it to share it again from Versal.");
+        return;
+      }
+      if (!payload.startsWith(PACKING_PREFIX)) {
+        const first = parseInt(payload.split(".")[0], 10);
+        if (first > 1) {
+          showMessage("This note was shared from a newer Versal", "Open it in the latest Versal app to read it.");
+        } else {
+          showMessage("This note link is incomplete", "Part of it may have been cut off. Ask for it to be sent again.");
+        }
+        return;
+      }
+      if (typeof DecompressionStream !== "function") {
+        showMessage("Your browser can't open this note", "Update your browser, or open the link on an iPhone.");
+        return;
+      }
+
+      let note;
+      try {
+        note = JSON.parse(await inflate(base64UrlToBytes(payload.slice(PACKING_PREFIX.length))));
+      } catch (error) {
+        showMessage("This note link is incomplete", "Part of it may have been cut off. Ask for it to be sent again.");
+        return;
+      }
+      if (typeof note.v !== "number" || note.v > NOTE_VERSION) {
+        showMessage("This note was shared from a newer Versal", "Open it in the latest Versal app to read it.");
+        return;
+      }
+
+      const isSermon = note.k === "sermon";
+      const title = typeof note.t === "string" && note.t.trim() ? note.t : (isSermon ? "Sermon notes" : "Journal note");
+      document.title = title + " · Versal";
+      document.getElementById("note-kind").textContent = isSermon ? "Sermon notes" : "Journal note";
+      document.getElementById("note-title").textContent = title;
+
+      const refs = document.getElementById("note-refs");
+      const labels = Array.isArray(note.l) ? note.l.filter(label => typeof label === "string") : [];
+      for (const label of labels) refs.appendChild(el("li", null, label));
+      refs.hidden = labels.length === 0;
+      refs.setAttribute("aria-label", isSermon ? "Texts" : "Verses");
+
+      renderDocument(document.getElementById("note-body"), note.d);
+
+      document.getElementById("open-in-app").href = "versal://note#" + payload;
+      document.getElementById("note-card").hidden = false;
+      document.getElementById("note-footer").hidden = false;
+    }
+
+    show();
+  </script>
+</body>
+</html>
