@@ -103,6 +103,8 @@
       overflow-wrap: anywhere;
     }
 
+    .details { margin: -8px 0 16px; color: var(--muted); overflow-wrap: anywhere; }
+
     .refs {
       display: flex;
       flex-wrap: wrap;
@@ -204,6 +206,7 @@
     <article class="card" id="note-card" hidden>
       <p class="overline" id="note-kind"></p>
       <h1 id="note-title"></h1>
+      <p class="details" id="note-details" hidden></p>
       <ul class="refs" id="note-refs" aria-label="Passages"></ul>
       <div class="note" id="note-body"></div>
 
@@ -382,6 +385,11 @@
       document.title = title + " · Versal";
       document.getElementById("note-kind").textContent = isSermon ? "Sermon notes" : "Journal note";
       document.getElementById("note-title").textContent = title;
+
+      // The sermon's preacher and church, when it has them.
+      const details = [note.p, note.c].filter(text => typeof text === "string" && text.trim()).join(" · ");
+      document.getElementById("note-details").textContent = details;
+      document.getElementById("note-details").hidden = !details;
 
       const refs = document.getElementById("note-refs");
       const labels = Array.isArray(note.l) ? note.l.filter(label => typeof label === "string") : [];
